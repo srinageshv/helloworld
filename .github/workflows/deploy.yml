@@ -1,0 +1,29 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: echo "Building the app..."
+
+      - name: Deploy (pretend)
+        run: |
+          echo "Deploying helloworld to production..."
+          echo "Commit: ${{ github.event.workflow_run.head_sha }}"
+          sleep 3
+          echo "Deployment complete!"
+
+      - name: Smoke test
+        run: python3 helloworld.py
