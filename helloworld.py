@@ -1,5 +1,5 @@
 def greet():
-    return "Hello, World!"
+    return "Hi, World!"
 
 def main():
     print(greet())
